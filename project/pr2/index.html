@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlantCare AI - Smart Plant Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+
+    <!-- MobileNet -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🌱 PlantCare <span>AI</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#analyzer">Analyze</a>
+            <a href="#about">About</a>
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                🌿 Smart Plant Care
+            </div>
+
+            <h1>
+                Take a Picture.<br>
+                <span>Know Your Plant.</span>
+            </h1>
+
+            <p>
+                Take a picture of your plant and get simple recommendations
+                for watering, manure, sunlight and plant care.
+            </p>
+
+            <a href="#analyzer" class="hero-button">
+                Analyze My Plant →
+            </a>
+
+        </div>
+
+        <div class="hero-plant">
+            🌱
+        </div>
+
+    </section>
+
+
+    <!-- ANALYZER -->
+
+    <section class="analyzer-section" id="analyzer">
+
+        <div class="section-title">
+
+            <p>PLANT ANALYZER</p>
+
+            <h2>
+                Let's take care of your plant
+            </h2>
+
+            <span>
+                Upload a photo or use your camera.
+            </span>
+
+        </div>
+
+
+        <div class="analyzer-card">
+
+            <!-- IMAGE AREA -->
+
+            <div class="image-area">
+
+                <div class="image-placeholder" id="imagePlaceholder">
+
+                    <div class="camera-icon">
+                        📷
+                    </div>
+
+                    <h3>
+                        Take a picture of your plant
+                    </h3>
+
+                    <p>
+                        Upload a plant image or use your camera.
+                    </p>
+
+                </div>
+
+
+                <img
+                    id="plantImage"
+                    class="plant-image"
+                    alt="Plant preview"
+                >
+
+
+                <!-- CAMERA -->
+
+                <video
+                    id="camera"
+                    class="camera"
+                    autoplay
+                    playsinline
+                ></video>
+
+                <canvas
+                    id="canvas"
+                    style="display:none;">
+                </canvas>
+
+
+                <div class="camera-buttons">
+
+                    <button
+                        id="cameraButton"
+                        class="primary-button">
+                        📷 Open Camera
+                    </button>
+
+                    <button
+                        id="captureButton"
+                        class="secondary-button"
+                        style="display:none;">
+                        📸 Capture
+                    </button>
+
+                    <label class="upload-button">
+
+                        📁 Upload Image
+
+                        <input
+                            type="file"
+                            id="imageUpload"
+                            accept="image/*"
+                            hidden>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESULT AREA -->
+
+            <div class="result-area">
+
+                <div id="loading" class="loading">
+
+                    <div class="loader"></div>
+
+                    <p>
+                        Analyzing your plant...
+                    </p>
+
+                </div>
+
+
+                <div id="result">
+
+                    <div class="result-header">
+
+                        <span>
+                            🌿 PLANT RESULT
+                        </span>
+
+                        <span
+                            id="confidence"
+                            class="confidence">
+                            -
+                        </span>
+
+                    </div>
+
+
+                    <h2 id="plantName">
+                        Your plant
+                    </h2>
+
+                    <p id="plantDescription">
+                        Take a picture to get plant care recommendations.
+                    </p>
+
+
+                    <div class="care-grid">
+
+                        <div class="care-box">
+
+                            <div class="care-icon">
+                                💧
+                            </div>
+
+                            <div>
+                                <small>
+                                    WATER
+                                </small>
+
+                                <h3 id="waterText">
+                                    -
+                                </h3>
+                            </div>
+
+                        </div>
+
+
+                        <div class="care-box">
+
+                            <div class="care-icon">
+                                🌿
+                            </div>
+
+                            <div>
+                                <small>
+                                    MANURE
+                                </small>
+
+                                <h3 id="manureText">
+                                    -
+                                </h3>
+                            </div>
+
+                        </div>
+
+
+                        <div class="care-box">
+
+                            <div class="care-icon">
+                                ☀️
+                            </div>
+
+                            <div>
+                                <small>
+                                    SUNLIGHT
+                                </small>
+
+                                <h3 id="sunlightText">
+                                    -
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="care-box">
+
+                            <div class="care-icon">
+                                🌡️
+                            </div>
+
+                            <div>
+                                <small>
+                                    TEMPERATURE
+                                </small>
+
+                                <h3 id="temperatureText">
+                                    -
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- NEXT CARE -->
+
+                    <div class="next-care">
+
+                        <h3>
+                            📅 Your Care Schedule
+                        </h3>
+
+                        <div class="schedule">
+
+                            <div>
+                                <span>
+                                    Next watering
+                                </span>
+
+                                <strong id="nextWater">
+                                    -
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>
+                                    Next manure
+                                </span>
+
+                                <strong id="nextManure">
+                                    -
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MANUAL SELECTION -->
+
+        <div class="manual-section">
+
+            <h3>
+                Can't identify the plant?
+            </h3>
+
+            <p>
+                Select the plant manually to get care recommendations.
+            </p>
+
+            <select id="plantSelect">
+
+                <option value="">
+                    -- Select Plant --
+                </option>
+
+                <option value="rose">
+                    🌹 Rose
+                </option>
+
+                <option value="tulsi">
+                    🌿 Tulsi
+                </option>
+
+                <option value="moneyPlant">
+                    🪴 Money Plant
+                </option>
+
+                <option value="aloeVera">
+                    🌵 Aloe Vera
+                </option>
+
+                <option value="snakePlant">
+                    🌱 Snake Plant
+                </option>
+
+                <option value="tomato">
+                    🍅 Tomato
+                </option>
+
+                <option value="mint">
+                    🌿 Mint
+                </option>
+
+                <option value="hibiscus">
+                    🌺 Hibiscus
+                </option>
+
+            </select>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="features" id="about">
+
+        <div class="section-title">
+
+            <p>FEATURES</p>
+
+            <h2>
+                Everything your plant needs
+            </h2>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <div>
+                    📷
+                </div>
+
+                <h3>
+                    Plant Detection
+                </h3>
+
+                <p>
+                    Upload or capture a picture of your plant
+                    and let the system analyze it.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div>
+                    💧
+                </div>
+
+                <h3>
+                    Water Reminder
+                </h3>
+
+                <p>
+                    Get an estimated watering schedule based
+                    on the selected plant.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div>
+                    🌿
+                </div>
+
+                <h3>
+                    Manure Reminder
+                </h3>
+
+                <p>
+                    Know approximately when your plant needs
+                    manure or fertilizer.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div>
+                    ☀️
+                </div>
+
+                <h3>
+                    Plant Requirements
+                </h3>
+
+                <p>
+                    Learn about sunlight, temperature and
+                    basic plant requirements.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="logo">
+            🌱 PlantCare <span>AI</span>
+        </div>
+
+        <p>
+            Smart plant care made simple.
+        </p>
+
+        <p class="copyright">
+            © 2026 PlantCare AI | MCA Project
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

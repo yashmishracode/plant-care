@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Plant Care</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>🌿 Smart Plant Care</h1>
+            <p>Snap a photo to get personalized care schedules.</p>
+        </header>
+
+        <main>
+            <!-- Camera / Upload Section -->
+            <div class="upload-section">
+                <!-- The capture attribute opens the camera on mobile devices -->
+                <input type="file" id="imageInput" accept="image/*" capture="environment" hidden>
+                <button id="uploadBtn" class="btn primary-btn">📷 Snap a Picture</button>
+            </div>
+
+            <!-- Image Preview Section -->
+            <div id="previewContainer" class="hidden">
+                <img id="imagePreview" alt="Your plant preview">
+                <button id="analyzeBtn" class="btn secondary-btn">🔍 Analyze Plant</button>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing leaves and soil...</p>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="hidden">
+                <h2 id="plantName">Plant Name</h2>
+                
+                <div class="care-cards">
+                    <div class="card water-card">
+                        <div class="card-icon">💧</div>
+                        <h3>Watering</h3>
+                        <p id="waterSchedule">Schedule goes here</p>
+                    </div>
+                    
+                    <div class="card manure-card">
+                        <div class="card-icon">🌱</div>
+                        <h3>Manure / Fertilizer</h3>
+                        <p id="manureSchedule">Schedule goes here</p>
+                    </div>
+                </div>
+                
+                <button id="resetBtn" class="btn text-btn">Check Another Plant</button>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
